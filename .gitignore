@@ -1,0 +1,21 @@
+# environments and dependencies
+.venv*/
+node_modules/
+# generated output and media (large / personal)
+out/
+public/
+public_reels/
+upload/
+ref/
+tts/models/
+tts/human/
+tts/pick/
+tts/samples/
+tts/te_ram/
+tts/te_samples/
+tts/voices/
+*.wav
+*.mp3
+*.mp4
+*.stackdump
+__pycache__/

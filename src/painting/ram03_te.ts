@@ -1,0 +1,116 @@
+// Ramayana Ep 3 (Telugu): "ఎవరూ ఎత్తలేని విల్లు". Lines: plans/ramayana/ep03_script_te.md (77 lines).
+import { EpisodeDef, Shot, LineKind } from "./PaintingEpisode";
+import timings from "../episodes/ram03_te.timings.json";
+import lines from "../../out/ram03_te/lines.json";
+import sizes from "../../public/ramayana_art/sizes.json";
+
+const c = (x: number, y: number, s: number) => ({ x, y, s });
+const S = (img: string, from: [number, number, number], to: [number, number, number], extra: Partial<Shot> = {}): Shot =>
+  ({ img, from: c(...from), to: c(...to), ...extra });
+const dim = (img: string, x = 0.5, y = 0.5): Shot => S(img, [x, y, 1.12], [x, y, 1.2], { grade: "dim" });
+const F = { frame: true } as const;
+
+const CARD = new Set([0, 74]), TITLE = new Set([4]), CHAPTER = new Set([5, 12, 28, 38, 48, 58, 68]);
+const kinds: LineKind[] = (lines as string[]).map((_, i) =>
+  CARD.has(i) ? "card" : TITLE.has(i) ? "title" : CHAPTER.has(i) ? "chapter" : "line");
+
+const shots: Shot[][] = [
+  /* 0 CARD */ [dim("janaka_bow_mughal", 0.45, 0.35)],
+  /* 1 it broke */ [S("rama_bow", [0.3, 0.35, 1.3], [0.25, 0.3, 1.1], { fx: ["flash", "shake"] })],
+  /* 2 recap */ [S("tataka_mewar", [0.5, 0.45, 1.2], [0.55, 0.45, 1.35])],
+  /* 3 Mithila */ [S("crossing_ganges_1712", [0.7, 0.3, 1.4], [0.6, 0.35, 1.25])],
+  /* 4 TITLE */ [dim("janaka_bow_mughal", 0.45, 0.35)],
+  /* 5 CH1 */ [dim("sita_birth")],
+  /* 6 Janaka welcomes */ [S("vishvamitra_story_1712", [0.3, 0.4, 1.2], [0.4, 0.42, 1.4])],
+  /* 7 who are they */ [S("vishvamitra_story_1712", [0.75, 0.45, 1.6], [0.72, 0.45, 1.85])],
+  /* 8 Dasharatha's sons */ [S("vishvamitra_story_1712", [0.55, 0.45, 1.5], [0.6, 0.45, 1.7])],
+  /* 9 Shatananda */ [S("valmiki_recites", [0.47, 0.55, 1.4], [0.5, 0.55, 1.65], { grade: "divine" })],
+  /* 10 Ahalya's son */ [S("ahalya_1910", [0.5, 0.4, 1.15], [0.55, 0.45, 1.3])],
+  /* 11 hear his story */ [S("gods_brahma_mughal", [0.5, 0.7, 1.2], [0.45, 0.7, 1.35], { grade: "memory" })],
+  /* 12 CH2 */ [dim("gods_brahma_mughal", 0.5, 0.7)],
+  /* 13 born a king */ [S("dasaratha_procession", [0.45, 0.5, 1.0], [0.45, 0.5, 1.15], { grade: "memory" })],
+  /* 14 Vasishtha's ashram */ [S("valmiki_narada", [0.5, 0.5, 1.05], [0.58, 0.55, 1.3], { grade: "memory" })],
+  /* 15 the wish-cow */ [S("valmiki_narada", [0.6, 0.6, 1.6], [0.62, 0.6, 1.85], { grade: "divine" })],
+  /* 16 a feast for an army */ [S("ayodhya", [0.65, 0.25, 1.5], [0.6, 0.22, 1.7], { grade: "memory" })],
+  /* 17 a lakh of cows */ [S("vishvamitra_story_1712", [0.25, 0.35, 1.5], [0.3, 0.38, 1.7], { grade: "memory" })],
+  /* 18 he refuses */ [S("valmiki_recites", [0.47, 0.55, 1.5], [0.47, 0.55, 1.75], { grade: "memory" })],
+  /* 19 armies from the cow */ [S("ravana_killing_1916", [0.5, 0.5, 1.05], [0.45, 0.4, 1.3], { grade: "storm", fx: ["shake"] })],
+  /* 20 the brahmastra */ [S("ravana_killing_1916", [0.4, 0.35, 1.5], [0.4, 0.35, 1.7], { grade: "storm", fx: ["flash"] })],
+  /* 21 the brahmadanda */ [S("valmiki_recites", [0.47, 0.5, 1.7], [0.47, 0.5, 1.9], { grade: "divine", fx: ["rays"] })],
+  /* 22 tapas is true strength */ [S("gods_brahma_mughal", [0.35, 0.72, 1.6], [0.35, 0.72, 1.8], { grade: "memory" })],
+  /* 23 thousands of years */ [S("gods_brahma_mughal", [0.5, 0.7, 1.15], [0.5, 0.68, 1.3], { grade: "memory" })],
+  /* 24 Menaka, anger */ [S("krauncha_1700", [0.5, 0.4, 1.3], [0.45, 0.4, 1.5], { grade: "sorrow" })],
+  /* 25 breathless tapas */ [S("gods_brahma_mughal", [0.35, 0.72, 1.8], [0.35, 0.72, 2.0], { grade: "night" })],
+  /* 26 brahmarishi */ [S("gods_brahma_mughal", [0.5, 0.66, 1.3], [0.5, 0.66, 1.15], { grade: "divine", fx: ["rays", "flash"] })],
+  /* 27 a self-made man */ [S("vishvamitra_1916", [0.72, 0.42, 1.6], [0.72, 0.42, 1.85])],
+  /* 28 CH3 */ [dim("sita_birth")],
+  /* 29 Janaka's story */ [S("vishvamitra_story_1712", [0.3, 0.38, 1.6], [0.25, 0.35, 1.8])],
+  /* 30 the furrow */ [S("sita_birth", [0.2, 0.6, 1.5], [0.32, 0.55, 1.7], { grade: "divine" })],
+  /* 31 named Sita */ [S("sita_birth", [0.35, 0.55, 1.9], [0.35, 0.55, 2.1], { grade: "divine", fx: ["flash"] })],
+  /* 32 kings came */ [S("wedding_procession_mewar", [0.6, 0.3, 1.2], [0.65, 0.45, 1.35])],
+  /* 33 the condition */ [S("janaka_bow_mughal", [0.45, 0.3, 1.0], [0.45, 0.3, 1.15])],
+  /* 34 Shiva's bow */ [S("janaka_bow_mughal", [0.42, 0.28, 1.5], [0.42, 0.28, 1.7], { grade: "divine" })],
+  /* 35 they failed */ [S("janaka_bow_mughal", [0.5, 0.75, 1.5], [0.5, 0.7, 1.3])],
+  /* 36 the siege */ [S("ravana_killing_1916", [0.5, 0.5, 1.1], [0.55, 0.45, 1.3], { grade: "storm" })],
+  /* 37 show Rama the bow */ [S("sita_birth", [0.4, 0.6, 1.3], [0.45, 0.55, 1.5])],
+  /* 38 CH4 */ [dim("janaka_bow_mughal", 0.45, 0.35)],
+  /* 39 the eight-wheeled cart */ [S("janaka_bow_mughal", [0.5, 0.85, 1.6], [0.5, 0.75, 1.4], { fx: ["shake"] })],
+  /* 40 the bow revealed */ [S("janaka_bow_mughal", [0.42, 0.3, 1.8], [0.42, 0.3, 1.6], { grade: "divine", fx: ["rays"] })],
+  /* 41 try, my son */ [S("vishvamitra_1916", [0.72, 0.45, 1.7], [0.68, 0.45, 1.9])],
+  /* 42 lifted with one hand */ [S("rama_bow", [0.2, 0.45, 1.25], [0.22, 0.4, 1.45])],
+  /* 43 silence */ [S("janaka_bow_mughal", [0.5, 0.7, 1.4], [0.5, 0.65, 1.55])],
+  /* 44 drawn to the ear */ [S("rama_bow", [0.22, 0.35, 1.6], [0.22, 0.33, 1.85])],
+  /* 45 it snaps */ [S("rama_bow", [0.3, 0.3, 1.4], [0.3, 0.35, 1.15], { grade: "divine", fx: ["flash", "shake"] })],
+  /* 46 all fall but four */ [S("janaka_bow_mughal", [0.5, 0.6, 1.2], [0.5, 0.55, 1.05], { fx: ["shake"] })],
+  /* 47 my Sita is Rama's */ [S("sita_birth", [0.35, 0.55, 1.5], [0.35, 0.55, 1.3], { grade: "divine" })],
+  /* 48 CH5 */ [dim("wedding_ceremony")],
+  /* 49 Dasharatha comes */ [S("wedding_procession_mewar", [0.65, 0.5, 1.15], [0.55, 0.45, 1.35])],
+  /* 50 two dynasties */ [S("wedding_procession_mewar", [0.2, 0.45, 1.4], [0.35, 0.4, 1.25])],
+  /* 51 Urmila */ [S("wedding_ceremony", [0.7, 0.5, 1.5], [0.65, 0.45, 1.7])],
+  /* 52 Mandavi, Shrutakirti */ [S("wedding_ceremony", [0.3, 0.5, 1.5], [0.35, 0.45, 1.7])],
+  /* 53 four weddings */ [S("wedding_ceremony", [0.5, 0.45, 1.0], [0.5, 0.4, 1.15], { fx: ["petals"] })],
+  /* 54 Sita before Rama */ [S("rama_marriage_1914", [0.3, 0.5, 1.3], [0.45, 0.45, 1.15])],
+  /* 55 iyam sita */ [S("rama_marriage_1914", [0.45, 0.4, 1.4], [0.45, 0.4, 1.6], { grade: "divine" })],
+  /* 56 around the fire */ [S("wedding_ceremony", [0.5, 0.38, 1.6], [0.5, 0.4, 1.9], { grade: "fire", fx: ["petals", "glow"] })],
+  /* 57 Vishvamitra departs */ [S("valmiki_narada", [0.5, 0.3, 1.25], [0.5, 0.25, 1.05], { grade: "divine" })],
+  /* 58 CH6 */ [dim("parashurama_road")],
+  /* 59 the sky darkens */ [S("wedding_procession_mewar", [0.6, 0.35, 1.3], [0.55, 0.4, 1.5], { grade: "storm", fx: ["shake"] })],
+  /* 60 Parashurama */ [S("parashurama_mewar", [0.72, 0.4, 1.6], [0.72, 0.35, 1.9], { grade: "storm" })],
+  /* 61 the destroyer of kings */ [S("parashurama_bow_1699", [0.2, 0.45, 1.6], [0.25, 0.45, 1.4], { grade: "storm" })],
+  /* 62 Vishnu's bow */ [S("parashurama_road", [0.25, 0.45, 1.5], [0.35, 0.45, 1.3])],
+  /* 63 Rama strings it */ [S("parashurama_road", [0.6, 0.45, 1.5], [0.6, 0.4, 1.75])],
+  /* 64 the worlds you earned */ [S("parashurama_road", [0.45, 0.45, 1.1], [0.45, 0.45, 1.25], { grade: "divine" })],
+  /* 65 he recognises Vishnu */ [S("parashurama_road", [0.25, 0.4, 1.7], [0.25, 0.4, 1.9], { grade: "divine", fx: ["rays"] })],
+  /* 66 to Mahendra */ [S("parashurama_bow_1699", [0.3, 0.45, 1.2], [0.4, 0.45, 1.05])],
+  /* 67 on the road */ [S("parashurama_mewar", [0.45, 0.5, 1.1], [0.5, 0.5, 1.25])],
+  /* 68 CH7 */ [dim("ayodhya")],
+  /* 69 Ayodhya welcomes */ [S("ayodhya", [0.8, 0.62, 1.7], [0.62, 0.86, 1.9], { fx: ["petals"] })],
+  /* 70 Bharata to Kekaya */ [S("dasaratha_procession", [0.6, 0.45, 1.2], [0.5, 0.5, 1.05])],
+  /* 71 twelve happy years */ [S("rama_sita_enthroned", [0.5, 0.5, 0.95], [0.5, 0.5, 1.06], F)],
+  /* 72 hearts understood */ [S("rama_marriage_1914", [0.45, 0.4, 1.5], [0.4, 0.4, 1.7])],
+  /* 73 loved by the people */ [S("rama_king_1916", [0.5, 0.4, 1.2], [0.5, 0.38, 1.4])],
+  /* 74 CARD */ [dim("dasaratha_court", 0.34, 0.38)],
+  /* 75 tomorrow the coronation; a maid */ [S("dasaratha_court", [0.34, 0.38, 2.3], [0.1, 0.3, 2.0], { grade: "night" })],
+  /* 76 next time */ [S("dasaratha_court", [0.1, 0.3, 2.2], [0.1, 0.3, 2.5], { grade: "night" })],
+];
+
+export const ram03_te: EpisodeDef = {
+  dir: "ramayana_art",
+  audio: (timings as any).audio,
+  lines: lines as string[],
+  kinds,
+  shots,
+  overlays: [
+    { line: 39, at: 0.15, kind: "big", text: "5,000", sub: "మంది లాగిన బండి" },
+    { line: 55, at: 0.05, kind: "verse", text: ["ఇయం సీతా మమ సుతా సహధర్మచరీ తవ", "ప్రతీచ్ఛ చైనాం భద్రం తే పాణిం గృహ్ణీష్వ పాణినా"], sub: "VALMIKI RAMAYANA 1.73.27" },
+    { line: 71, at: 0.3, kind: "big", text: "12", sub: "సంవత్సరాలు" },
+  ],
+  imgSize: sizes as unknown as Record<string, [number, number]>,
+  scenes: (timings as any).scenes,
+  total: (timings as any).total,
+  titleSub: "VALMIKI'S RAMAYANA",
+  tail: 3,
+  credits: "Paintings: public domain / CC0 (Mewar, Pahari, Mughal and Shangri schools; British Library; Chitra Ramayana 1916; Raja Ravi Varma) via Wikimedia Commons",
+  music: "ramayana_art/drone.wav",
+  musicVolume: 0.1,
+};

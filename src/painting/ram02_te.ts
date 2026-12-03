@@ -1,0 +1,118 @@
+// Ramayana Ep 2 (Telugu): "బాలుడి కోసం వచ్చిన ముని". Lines: plans/ramayana/ep02_script_te.md (78 lines).
+import { EpisodeDef, Shot, LineKind } from "./PaintingEpisode";
+import timings from "../episodes/ram02_te.timings.json";
+import lines from "../../out/ram02_te/lines.json";
+import sizes from "../../public/ramayana_art/sizes.json";
+
+const c = (x: number, y: number, s: number) => ({ x, y, s });
+const S = (img: string, from: [number, number, number], to: [number, number, number], extra: Partial<Shot> = {}): Shot =>
+  ({ img, from: c(...from), to: c(...to), ...extra });
+const dim = (img: string, x = 0.5, y = 0.5): Shot => S(img, [x, y, 1.12], [x, y, 1.2], { grade: "dim" });
+const F = { frame: true } as const;
+
+const CARD = new Set([0, 75]), TITLE = new Set([4]), CHAPTER = new Set([5, 14, 24, 35, 42, 54, 64]);
+const kinds: LineKind[] = (lines as string[]).map((_, i) =>
+  CARD.has(i) ? "card" : TITLE.has(i) ? "title" : CHAPTER.has(i) ? "chapter" : "line");
+
+const shots: Shot[][] = [
+  /* 0 CARD */ [dim("tataka_mewar")],
+  /* 1 why */ [S("tataka_mewar", [0.6, 0.4, 1.4], [0.5, 0.45, 1.2], { grade: "storm" })],
+  /* 2 recap: four sons */ [S("yajna", [0.5, 0.5, 1.15], [0.5, 0.5, 1.3], { grade: "fire" })],
+  /* 3 recap: Vishvamitra */ [S("vishvamitra_1916", [0.5, 0.45, 1.15], [0.6, 0.45, 1.3])],
+  /* 4 TITLE */ [dim("crossing_ganges_1712")],
+  /* 5 CH1 */ [dim("crossing_ganges_1712", 0.4, 0.5)],
+  /* 6 along the Sarayu */ [S("crossing_ganges_1712", [0.3, 0.5, 1.15], [0.6, 0.5, 1.25])],
+  /* 7 come here */ [S("crossing_ganges_1712", [0.5, 0.55, 1.6], [0.45, 0.58, 1.9])],
+  /* 8 Bala, Atibala */ [S("vishvamitra_story_1712", [0.62, 0.45, 1.5], [0.68, 0.45, 1.8], { grade: "divine" })],
+  /* 9 no hunger */ [S("vishvamitra_story_1712", [0.72, 0.45, 1.9], [0.75, 0.45, 2.1], { grade: "divine" })],
+  /* 10 sleeping on grass */ [S("valmiki_narada", [0.5, 0.85, 1.6], [0.5, 0.8, 1.4], { grade: "night" })],
+  /* 11 dawn */ [S("valmiki_narada", [0.5, 0.3, 1.4], [0.55, 0.5, 1.6], { grade: "divine" })],
+  /* 12 Kausalya supraja */ [S("valmiki_narada", [0.64, 0.56, 1.9], [0.66, 0.57, 2.2], { grade: "divine", fx: ["rays"] })],
+  /* 13 Suprabhatam today */ [S("valmiki_narada", [0.5, 0.5, 1.2], [0.5, 0.5, 1.0], { grade: "divine" })],
+  /* 14 CH2 */ [dim("tataka_mewar")],
+  /* 15 crossing the Ganga */ [S("crossing_ganges_1712", [0.6, 0.55, 1.3], [0.4, 0.6, 1.5])],
+  /* 16 a terrible forest */ [S("krauncha_1700", [0.85, 0.4, 1.6], [0.75, 0.35, 1.4], { grade: "sorrow" })],
+  /* 17 once rich kingdoms */ [S("ayodhya", [0.5, 0.5, 1.1], [0.55, 0.5, 1.25], { grade: "memory" })],
+  /* 18 now empty */ [S("krauncha_1700", [0.4, 0.3, 1.5], [0.45, 0.3, 1.3], { grade: "sorrow" })],
+  /* 19 Tataka */ [S("tataka_mewar", [0.62, 0.35, 1.6], [0.6, 0.4, 1.35], { grade: "storm" })],
+  /* 20 once a yaksha maiden */ [S("tataka_mughal", [0.25, 0.45, 1.4], [0.25, 0.45, 1.6], { grade: "memory" })],
+  /* 21 attacked Agastya */ [S("vishvamitra_story_1712", [0.55, 0.45, 1.6], [0.5, 0.45, 1.8], { grade: "memory" })],
+  /* 22 the curse */ [S("tataka_mughal", [0.25, 0.5, 1.6], [0.3, 0.5, 1.4], { grade: "storm" })],
+  /* 23 kill her, Rama */ [S("vishvamitra_1916", [0.72, 0.42, 1.6], [0.72, 0.42, 1.85])],
+  /* 24 CH3 */ [dim("tataka_mughal", 0.4, 0.5)],
+  /* 25 Rama hesitates */ [S("tataka_1916", [0.45, 0.4, 1.6], [0.45, 0.38, 1.85], { grade: "sorrow" })],
+  /* 26 a king's duty */ [S("vishvamitra_1916", [0.72, 0.42, 1.85], [0.7, 0.45, 1.6])],
+  /* 27 as you say */ [S("tataka_1916", [0.4, 0.45, 1.3], [0.45, 0.45, 1.5])],
+  /* 28 the bowstring */ [S("tataka_1916", [0.5, 0.35, 1.9], [0.5, 0.4, 1.4], { fx: ["flash"] })],
+  /* 29 Tataka charges */ [S("tataka_mewar", [0.6, 0.4, 1.6], [0.55, 0.45, 1.25], { grade: "storm", fx: ["shake"] })],
+  /* 30 dust and rocks */ [S("tataka_mewar", [0.4, 0.5, 1.4], [0.45, 0.45, 1.6], { grade: "storm", fx: ["shake"] })],
+  /* 31 invisible */ [S("tataka_mughal", [0.35, 0.5, 1.4], [0.35, 0.5, 1.6], { grade: "night" })],
+  /* 32 he listened */ [S("tataka_1916", [0.45, 0.4, 2.0], [0.45, 0.4, 2.2], { grade: "night" })],
+  /* 33 one arrow */ [S("tataka_mughal", [0.4, 0.5, 1.6], [0.3, 0.5, 1.3], { grade: "storm", fx: ["flash"] })],
+  /* 34 darkness lifts */ [S("krauncha_1700", [0.5, 0.4, 1.4], [0.5, 0.35, 1.1], { grade: "divine", fx: ["rays"] })],
+  /* 35 CH4 */ [dim("rama_bow", 0.3, 0.45)],
+  /* 36 a gift */ [S("vishvamitra_story_1712", [0.6, 0.45, 1.3], [0.65, 0.45, 1.5])],
+  /* 37 the astras */ [S("rama_bow", [0.2, 0.4, 1.3], [0.22, 0.4, 1.5], { grade: "divine", fx: ["glow"] })],
+  /* 38 they appear */ [S("gods_brahma_mughal", [0.5, 0.68, 1.15], [0.5, 0.66, 1.3], { grade: "divine", fx: ["rays", "flash"] })],
+  /* 39 we are your servants */ [S("gods_brahma_mughal", [0.42, 0.62, 1.6], [0.45, 0.62, 1.7], { grade: "divine", fx: ["rays"] })],
+  /* 40 stay in my mind */ [S("rama_bow", [0.19, 0.42, 1.45], [0.2, 0.4, 1.6], { grade: "divine" })],
+  /* 41 they lived in his mind */ [S("rama_bow", [0.3, 0.45, 1.15], [0.3, 0.45, 1.05], { grade: "divine", fx: ["rays"] })],
+  /* 42 CH5 */ [dim("yajna")],
+  /* 43 Siddhashrama */ [S("valmiki_recites", [0.3, 0.5, 1.2], [0.45, 0.5, 1.4])],
+  /* 44 six days */ [S("yajna", [0.5, 0.7, 1.5], [0.5, 0.65, 1.3], { grade: "fire", fx: ["glow"] })],
+  /* 45 silence */ [S("valmiki_recites", [0.47, 0.55, 1.6], [0.47, 0.55, 1.85])],
+  /* 46 on guard */ [S("subahu_maricha_1916", [0.5, 0.5, 0.95], [0.5, 0.5, 1.05], { ...F, grade: "night" })],
+  /* 47 the fire leaps */ [S("yajna", [0.5, 0.75, 1.8], [0.5, 0.7, 1.5], { grade: "fire", fx: ["embers"] })],
+  /* 48 the demons come */ [S("ravana_killing_1916", [0.5, 0.4, 1.1], [0.5, 0.35, 1.3], { grade: "storm", fx: ["shake"] })],
+  /* 49 the manava astra */ [S("subahu_maricha_1916", [0.5, 0.5, 1.0], [0.5, 0.45, 1.12], { ...F, fx: ["flash"] })],
+  /* 50 into the ocean */ [S("subahu_maricha_1916", [0.6, 0.3, 1.15], [0.65, 0.2, 1.3], F)],
+  /* 51 Subahu falls */ [S("ravana_killing_1916", [0.45, 0.5, 1.4], [0.4, 0.45, 1.6], { grade: "storm" })],
+  /* 52 blessings */ [S("vishvamitra_story_1712", [0.6, 0.45, 1.2], [0.6, 0.45, 1.05], { grade: "divine" })],
+  /* 53 remember Mareecha */ [S("subahu_maricha_1916", [0.5, 0.5, 1.0], [0.5, 0.5, 1.08], { ...F, grade: "sorrow" })],
+  /* 54 CH6 */ [dim("ganga_chamba")],
+  /* 55 news of Janaka */ [S("vishvamitra_story_1712", [0.25, 0.35, 1.6], [0.3, 0.38, 1.8])],
+  /* 56 the bow */ [S("janaka_bow_mughal", [0.45, 0.3, 1.0], [0.42, 0.3, 1.2])],
+  /* 57 northwards */ [S("crossing_ganges_1712", [0.7, 0.3, 1.5], [0.6, 0.35, 1.3])],
+  /* 58 the Ganga's story */ [S("crossing_ganges_1712", [0.5, 0.55, 1.3], [0.45, 0.55, 1.6])],
+  /* 59 Sagara's sons */ [S("ganga_chamba", [0.45, 0.75, 1.4], [0.5, 0.7, 1.6], { grade: "memory" })],
+  /* 60 the Ganga must come */ [S("ganga_chamba", [0.5, 0.5, 1.12], [0.5, 0.5, 1.25], { grade: "memory" })],
+  /* 61 Bhagiratha */ [S("ganga_chamba", [0.62, 0.3, 1.6], [0.6, 0.3, 1.8], { grade: "memory" })],
+  /* 62 Shiva's locks */ [S("ganga_chamba", [0.3, 0.35, 1.5], [0.3, 0.38, 1.8], { grade: "divine" })],
+  /* 63 Bhagirathi */ [S("ganga_chamba", [0.5, 0.5, 1.3], [0.5, 0.5, 1.12], { grade: "divine" })],
+  /* 64 CH7 */ [dim("ahalya_1910", 0.5, 0.45)],
+  /* 65 an empty hermitage */ [S("valmiki_narada", [0.42, 0.5, 1.4], [0.42, 0.5, 1.6], { grade: "memory" })],
+  /* 66 Gautama's ashram */ [S("valmiki_narada", [0.3, 0.4, 1.4], [0.4, 0.45, 1.3], { grade: "memory" })],
+  /* 67 Indra's deceit, the curse */ [S("gautama_ahalya_1916", [0.5, 0.5, 0.95], [0.5, 0.5, 1.05], { ...F, grade: "storm" })],
+  /* 68 unseen for ages */ [S("gautama_ahalya_1916", [0.5, 0.45, 1.05], [0.5, 0.4, 1.12], { ...F, grade: "night" })],
+  /* 69 when Rama comes */ [S("valmiki_narada", [0.5, 0.5, 1.0], [0.5, 0.5, 1.1], { grade: "memory" })],
+  /* 70 Rama steps in */ [S("ahalya_1916", [0.5, 0.35, 1.4], [0.5, 0.4, 1.25])],
+  /* 71 Ahalya appears */ [S("ahalya_1910", [0.7, 0.8, 1.6], [0.6, 0.6, 1.25], { grade: "divine", fx: ["flash"] })],
+  /* 72 not stone */ [S("ahalya_1916", [0.6, 0.7, 1.5], [0.6, 0.7, 1.7], { grade: "divine" })],
+  /* 73 at her feet */ [S("ahalya_1910", [0.5, 0.5, 1.0], [0.5, 0.45, 1.15])],
+  /* 74 flowers fall */ [S("ahalya_1910", [0.5, 0.35, 1.2], [0.5, 0.3, 1.05], { grade: "divine", fx: ["petals"] })],
+  /* 75 CARD */ [dim("janaka_bow_mughal", 0.45, 0.4)],
+  /* 76 the iron chest */ [S("janaka_bow_mughal", [0.5, 0.8, 1.6], [0.45, 0.3, 1.4], { fx: ["shake"] })],
+  /* 77 next time */ [S("janaka_bow_mughal", [0.42, 0.28, 1.8], [0.42, 0.28, 1.4], { grade: "divine", fx: ["flash"] })],
+];
+
+export const ram02_te: EpisodeDef = {
+  dir: "ramayana_art",
+  audio: (timings as any).audio,
+  lines: lines as string[],
+  kinds,
+  shots,
+  overlays: [
+    { line: 12, at: 0.05, kind: "verse", text: ["కౌసల్యా సుప్రజా రామ పూర్వా సంధ్యా ప్రవర్తతే", "ఉత్తిష్ఠ నరశార్దూల కర్తవ్యం దైవమాహ్నికమ్"], sub: "VALMIKI RAMAYANA 1.23.2" },
+    { line: 37, at: 0.35, kind: "list", text: ["దండచక్రం", "ధర్మచక్రం", "కాలచక్రం", "వజ్రాస్త్రం", "బ్రహ్మాస్త్రం"] },
+    { line: 50, at: 0.3, kind: "big", text: "100", sub: "యోజనాలు" },
+    { line: 59, at: 0.25, kind: "big", text: "60,000", sub: "సగర పుత్రులు" },
+  ],
+  imgSize: sizes as unknown as Record<string, [number, number]>,
+  scenes: (timings as any).scenes,
+  total: (timings as any).total,
+  titleSub: "VALMIKI'S RAMAYANA",
+  tail: 3,
+  credits: "Paintings: public domain / CC0 (Mewar, Pahari, Chamba, Mughal and Shangri schools; British Library; Cleveland Museum of Art; Chitra Ramayana 1916; Raja Ravi Varma) via Wikimedia Commons",
+  music: "ramayana_art/drone.wav",
+  musicVolume: 0.1,
+};
